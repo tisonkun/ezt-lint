@@ -34,12 +34,26 @@ class SyntaxTests(unittest.TestCase):
     def test_argument_counts(self):
         for directive in (
             "for", "for a b", "is", "is a", "is a b c", "if-index a", "if-index a odd b",
-            "if-any", "end x", "else x", "insertfile", "insertfile a b", "include",
-            "include path arg", "define", "define a b", "format", 'format "js" "html"',
+            "if-any", "define", "define a b", "format", 'format "js" "html"',
+        ):
+            with self.subTest(directive=directive):
+                self.assertEqual(_rules(f"[{directive}][end]"), ["arg-count"])
+        for directive in (
+            "end x", "else x", "insertfile", "insertfile a b", "include", "include path arg",
         ):
             with self.subTest(directive=directive):
                 self.assertEqual(_rules(f"[{directive}]"), ["arg-count"])
         self.assertEqual(_rules('[if-any a b c][include file][include "file" x y][end]'), [])
+
+    def test_block_balance_after_arg_count_error(self):
+        self.assertEqual(_rules('[is state "open" "extra"]a[else]b[end]'), ["arg-count"])
+        result = analyze_text('[for items][is state "open" "extra"]oops[end]')
+        self.assertEqual(
+            [(d.rule, d.col) for d in result.diagnostics],
+            [("arg-count", 12), ("unclosed-block", 1)],
+        )
+        self.assertEqual(_rules("[for a b][x][end]"), ["arg-count"])
+        self.assertEqual(_rules('[format "js" "html"][x][end]'), ["arg-count"])
 
     def test_block_arguments(self):
         for directive, rule in (
