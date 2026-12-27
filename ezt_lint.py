@@ -282,6 +282,13 @@ def analyze_text(
             if (not args if expected is None else len(args) != expected):
                 count = "at least 1" if expected is None else str(expected)
                 report(token, "arg-count", f"{cmd} expects {count} argument(s), got {len(args)}")
+                if cmd in _BLOCK_CMD_ARGC or cmd == "if-any":
+                    blocks.append(_Block(cmd, token))
+                    if cmd == "for":
+                        for_stack.append("")
+                        loop_values.append(None)
+                    elif cmd == "format":
+                        formats.append(formats[-1])
                 continue
 
             if cmd == "else":
