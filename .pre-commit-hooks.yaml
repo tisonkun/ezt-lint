@@ -1,0 +1,7 @@
+- id: ezt-lint
+  name: ezt-lint
+  description: Static analyzer and linter for EZT (.ezt) and Pelican EZMD (.ezmd) templates
+  entry: ezt-lint check
+  language: python
+  files: \.(ezt|ezmd)$
+  types: [text]

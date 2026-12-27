@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ezt-lint"
+version = "0.1.0"
+description = "Zero-dependency static analyzer and linter for EZT (.ezt) and ASF Pelican EZMD (.ezmd) templates"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "tison", email = "wander4096@gmail.com" }]
+dependencies = []
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+ezt-lint = "ezt_lint:main"
+
+[project.urls]
+Homepage = "https://github.com/tisonkun/ezt-lint"
+Repository = "https://github.com/tisonkun/ezt-lint"
+Issues = "https://github.com/tisonkun/ezt-lint/issues"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["ezt_lint.py"]
+
+[tool.hatch.build.targets.sdist]
+include = ["ezt_lint.py", "tests/", "README.md", "LICENSE", ".pre-commit-hooks.yaml", "pyproject.toml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
