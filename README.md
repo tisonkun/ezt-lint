@@ -16,13 +16,13 @@ Requires Python 3.10+ with no third-party runtime dependencies.
 Run directly with `uvx`:
 
 ```bash
-uvx --from git+https://github.com/tisonkun/ezt-lint ezt-lint check path/to/templates/
+uvx ezt-lint check path/to/templates/
 ```
 
-Or install locally:
+Or install with `pip`:
 
 ```bash
-pip install git+https://github.com/tisonkun/ezt-lint
+pip install ezt-lint
 ```
 
 ### Check templates
